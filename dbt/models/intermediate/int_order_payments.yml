@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: int_order_payments
+    description: One payment summary per order, including orders where every attempt failed.
+    columns:
+      - name: order_id
+        description: Links the payment summary to its order.
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: payment_attempts
+        description: Number of payment attempts, including the first attempt.
+        data_tests:
+          - not_null
+
+      - name: successful_attempts
+        data_tests:
+          - not_null
+
+      - name: failed_attempts
+        data_tests:
+          - not_null
+
+      - name: first_success_attempt
+        description: Attempt number of the first success. Null when all attempts failed.
+
+      - name: currency
+        description: Currency shared by all attempts for this order.
+        data_tests:
+          - not_null
+
+      - name: payment_outcome
+        description: Unexpected payment sequences or statuses require investigation.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['first_try_success', 'retry_success', 'all_failed']
+
+      - name: paid_amount
+        description: Successful payment amount before refunds. Zero when all attempts failed.
+        data_tests:
+          - not_null

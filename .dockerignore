@@ -1,0 +1,59 @@
+.git
+.github
+
+# Credentials
+**/.env
+**/.env.*
+**/.aws
+**/.snowflake
+**/credentials
+**/secrets
+**/google-sheets-key.json
+**/spreadsheets.json
+**/*.pem
+**/*.key
+**/*.p8
+**/*.p12
+**/profiles.yml
+
+# Python
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+
+# Terraform
+**/.terraform
+**/*.tfstate*
+**/*.tfvars*
+**/*.tfplan
+**/tfplan
+terraform/
+
+# Logs and local runtime files
+**/logs
+**/*.log
+**/airflow.db
+**/airflow.cfg
+
+# Local data
+**/data
+**/tmp
+**/*.parquet
+**/*.csv
+**/*.xlsx
+
+# Documentation and generated files
+docs/
+dbt/target/
+dbt/dbt_packages/
+
+# Windows download metadata
+**/*:Zone.Identifier
+
+# Temporary project review archives
+CDEBite_Refund_Review.zip
+
+# dbt local user metadata
+dbt/.user.yml

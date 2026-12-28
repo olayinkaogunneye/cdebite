@@ -1,0 +1,21 @@
+name: cdebite
+version: '1.0.0'
+config-version: 2
+profile: cdebite
+
+model-paths: ['models']
+test-paths: ['tests']
+macro-paths: ['macros']
+
+# Use target.schema DEV, TEST or PROD with dbt's default schema naming.
+models:
+  cdebite:
+    staging:
+      +schema: STAGING
+      +materialized: view
+    intermediate:
+      +schema: INTERMEDIATE
+      +materialized: view
+    marts:
+      +schema: MARTS
+      +materialized: table

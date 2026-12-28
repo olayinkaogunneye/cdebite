@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_order_items
+    description: One row per order line in the latest available full snapshot.
+    columns:
+      - name: order_item_id
+        description: Identifies one line within the snapshot.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: Links each line to its order. Several lines can share one order.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id

@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_users
+    description: Latest available account record per user, including suspended and deleted accounts.
+    columns:
+      - name: user_id
+        data_tests:
+          - not_null
+          - unique
+      - name: city
+        data_tests:
+          - not_null
+      - name: signup_at
+        data_tests:
+          - not_null
+      - name: updated_at
+        data_tests:
+          - not_null
+      - name: account_status
+        description: Account state at the last update. Ordering activity is measured separately.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['active', 'suspended', 'deleted']
+              config:
+                severity: warn
+      - name: email_missing
+        data_tests:
+          - not_null
+      - name: email_has_uppercase
+        description: Casing indicator only. Uppercase letters alone are allowed.
+        data_tests:
+          - not_null
+      - name: email_needs_review
+        description: Basic format check for a populated address. Deliverability is unknown.
+        data_tests:
+          - not_null

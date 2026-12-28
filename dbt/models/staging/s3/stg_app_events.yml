@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_app_events
+    description: One row per recorded event, including events from incomplete sessions.
+    columns:
+      - name: event_id
+        data_tests: [not_null, unique]
+      - name: session_id
+        data_tests: [not_null]
+      - name: user_id
+        data_tests: [not_null]
+      - name: event_name
+        data_tests: [not_null]
+      - name: event_timestamp
+        data_tests: [not_null]
+      - name: source_ingested_at
+        description: Ingestion time recorded by the source application.
+        data_tests: [not_null]
+      - name: _ingested_at
+        description: Time the CDEBite pipeline ingested the batch.
+        data_tests: [not_null]
+      - name: _batch_id
+        data_tests: [not_null]
+      - name: order_id
+        description: Required on order placement. Earlier steps may lack an order ID.
+      - name: promo_code_key
+        description: Uppercase trimmed code for matching to promotions. Blank codes become null.

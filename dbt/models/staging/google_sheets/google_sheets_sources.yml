@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: google_sheets
+    database: CDEBITE_DB
+    schema: "{{ 'RAW' if target.name == 'prod' else 'NONPROD_SOURCE' }}"
+    tables:
+      - name: restaurant_commission_contracts
+        # Preserve the original spelling in Snowflake.
+        identifier: RESTUARANT_COMMISSION_CONTRACTS
+        description: Restaurant commission agreements and their effective dates, loaded as full snapshots.
+
+      - name: support_refunds_disputes
+        description: Support tickets from full Google Sheets snapshots. Approval alone does not confirm payment.
+
+      - name: courier_shifts_incentives
+        description: Courier incentives, including bonuses and penalties, across ingestion batches.
+
+      - name: marketing_campaigns_promos
+        description: Full snapshots of campaign codes, discounts and eligibility rules.

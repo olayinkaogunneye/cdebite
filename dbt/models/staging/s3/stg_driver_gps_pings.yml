@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_driver_gps_pings
+    description: One observation per ping ID, retaining the earliest source receipt. Missing IDs remain visible for testing.
+    columns:
+      - name: ping_id
+        data_tests: [not_null, unique]
+      - name: courier_id
+        data_tests: [not_null]
+      - name: order_id
+        description: Order associated with the ping during delivery.
+      - name: ping_timestamp
+        data_tests: [not_null]
+      - name: received_at
+        description: Earliest recorded receipt of the observation.
+        data_tests: [not_null]
+      - name: heading_deg
+        description: Direction in degrees, with north represented by zero.
+        data_tests: [not_null]
+      - name: courier_status
+        data_tests: [not_null]
+      - name: location_in_range
+        description: Both coordinates are present and within geographic bounds.
+        data_tests: [not_null]
+      - name: _batch_id
+        data_tests: [not_null]

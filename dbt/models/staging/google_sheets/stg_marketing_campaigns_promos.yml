@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_marketing_campaigns_promos
+    description: One row per campaign ID in the latest visible full snapshot.
+    columns:
+      - name: campaign_promo_id
+        data_tests: [not_null, unique]
+      - name: promo_code
+        description: Original code with its source casing.
+      - name: promo_code_key
+        description: Uppercase trimmed code for comparisons. Reuse across campaigns is possible.
+        data_tests: [not_null]
+      - name: discount_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['percentage', 'fixed_amount']
+              config:
+                severity: warn
+      - name: discount_value
+        data_tests: [not_null]
+      - name: discount_rate
+        description: Decimal multiplier for percentage discounts only.
+      - name: fixed_discount_amount
+        description: Amount in source units for fixed discounts only.
+      - name: min_order_subtotal
+        data_tests: [not_null]
+      - name: start_date
+        data_tests: [not_null]
+      - name: end_date
+        data_tests: [not_null]
+      - name: target_city
+        description: Source city or ALL for a campaign without a specified city.
+        data_tests: [not_null]

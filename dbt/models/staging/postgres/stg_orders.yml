@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: Latest available version of each order, including cancelled orders.
+    columns:
+      - name: order_id
+        description: Identifies one order.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: restaurant_id
+        description: Identifies the restaurant that received the order.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_restaurants')
+                field: restaurant_id
+
+      - name: placed_at
+        description: Time the order was placed, used to identify the applicable contract.
+        data_tests:
+          - not_null

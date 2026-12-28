@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: s3
+    database: CDEBITE_DB
+    schema: "{{ 'RAW' if target.name == 'prod' else 'NONPROD_SOURCE' }}"
+    tables:
+      - name: app_events
+        description: Application events ingested from daily Parquet files in S3.
+
+      - name: driver_gps_pings
+        description: GPS observations and their receipt times across daily S3 files.

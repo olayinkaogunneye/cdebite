@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_payments
+    description: One row per payment attempt with its latest recorded status.
+    columns:
+      - name: payment_id
+        description: Identifies a single payment attempt.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: Links the attempt to its order. Retries share the same order ID.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id

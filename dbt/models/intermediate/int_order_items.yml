@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_order_items
+    description: One row per order in the latest staged order item snapshot.
+    columns:
+      - name: order_id
+        description: Identifies the order that owns these lines.
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: item_lines
+        description: Number of order lines, regardless of the quantity on each line.
+        data_tests:
+          - not_null
+
+      - name: units
+        description: Sum of the quantities across all lines in this order.
+        data_tests:
+          - not_null
+
+      - name: item_subtotal
+        description: Sum of line totals before delivery fees and discounts.
+        data_tests:
+          - not_null

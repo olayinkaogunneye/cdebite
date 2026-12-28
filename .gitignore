@@ -1,0 +1,76 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+.aws/
+.snowflake/
+credentials/
+secrets/
+google-sheets-key.json
+spreadsheets.json
+*.pem
+*.key
+*.p8
+*.p12
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+dist/
+build/
+*.egg-info/
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+!*.tfvars.json.example
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+profiles.yml
+
+# Airflow and application logs
+logs/
+*.log
+airflow.cfg
+airflow.db
+
+# Local data and temporary files
+data/
+tmp/
+*.parquet
+*.csv
+*.xlsx
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Windows download metadata
+*:Zone.Identifier
+
+# Temporary project review archives
+/CDEBite_Refund_Review.zip
+
+# dbt local user metadata
+dbt/.user.yml

@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: stg_restaurants
+    description: Latest record for each restaurant, including inactive restaurants.
+    columns:
+      - name: restaurant_id
+        description: Identifies one restaurant.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: avg_prep_time_mins
+        description: Estimated preparation time in minutes, when available.

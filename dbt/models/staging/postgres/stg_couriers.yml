@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_couriers
+    description: One row per courier from the latest visible full snapshot.
+    columns:
+      - name: courier_id
+        data_tests:
+          - not_null
+          - unique
+      - name: city
+        data_tests:
+          - not_null
+      - name: vehicle_type
+        data_tests:
+          - not_null
+      - name: created_at
+        description: Time the courier record was created in PostgreSQL.
+        data_tests:
+          - not_null

@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_support_refunds_disputes
+    description: One row per support ticket in the latest visible full snapshot.
+    columns:
+      - name: ticket_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: original_order_id
+        description: Unmodified order reference from the support ticket.
+      - name: order_id
+        description: A single leading hash on a complete UUID is removed and the UUID lowercased. Other references are unchanged.
+        data_tests:
+          - not_null
+          # Investigate unmatched references in int_order_refunds.
+          - relationships:
+              name: unmatched_refund_orders
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+              config:
+                severity: warn
+                store_failures: true
+                schema: AUDIT
+                alias: UNMATCHED_REFUND_ORDERS
+
+      - name: refund_amount
+        description: Amount recorded on the ticket, regardless of settlement.
+        data_tests:
+          - not_null
+
+      - name: ticket_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['approved', 'pending']
+              config:
+                severity: warn

@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: postgres
+    database: CDEBITE_DB
+    # Only the prod target reads the original RAW tables.
+    schema: "{{ 'RAW' if target.name == 'prod' else 'NONPROD_SOURCE' }}"
+    tables:
+      - name: orders
+        description: Order amounts and status across ingestion batches.
+      - name: order_items
+        description: Full snapshots of order lines. Select one complete batch before summing.
+      - name: payments
+        description: Payment attempts, including failed attempts and retries.
+      - name: restaurants
+        description: Restaurant details across loads, including inactive restaurants.
+      - name: couriers
+        description: Full courier snapshots. Select one batch before analysing the roster.
+      - name: users
+        description: User account versions from the initial load and subsequent incremental batches.

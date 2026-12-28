@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_courier_shifts_incentives
+    description: One row per shift in the latest visible full snapshot.
+    columns:
+      - name: shift_id
+        data_tests:
+          - not_null
+          - unique
+      - name: courier_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_couriers')
+                field: courier_id
+      - name: shift_start_ts
+        data_tests:
+          - not_null
+      - name: shift_end_ts
+        data_tests:
+          - not_null
+      - name: base_hourly_rate
+        data_tests:
+          - not_null
+      - name: peak_bonus_per_order
+        description: Potential bonus per qualifying order. Eligibility is determined separately.
+        data_tests:
+          - not_null

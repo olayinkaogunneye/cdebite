@@ -1,0 +1,25 @@
+cdebite:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('CDEBITE_DBT_ACCOUNT') }}"
+      user: "{{ env_var('CDEBITE_DBT_DEV_USER') }}"
+      private_key_path: "{{ env_var('CDEBITE_DBT_DEV_KEY_PATH') }}"
+      private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_CDEBITE_DEV_PASSPHRASE') }}"
+      role: CDEBITE_DEV_ROLE
+      warehouse: CDEBITE_DEV_WH
+      database: CDEBITE_DB
+      schema: DEV
+      threads: 2
+    test:
+      type: snowflake
+      account: "{{ env_var('CDEBITE_DBT_ACCOUNT') }}"
+      user: "{{ env_var('CDEBITE_DBT_DEV_USER') }}"
+      private_key_path: "{{ env_var('CDEBITE_DBT_DEV_KEY_PATH') }}"
+      private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_CDEBITE_DEV_PASSPHRASE') }}"
+      role: CDEBITE_TEST_ROLE
+      warehouse: CDEBITE_DEV_WH
+      database: CDEBITE_DB
+      schema: TEST
+      threads: 2
